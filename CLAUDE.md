@@ -2,7 +2,7 @@
 
 ## Rules
 
-Rules live in `.claude/rules/`, one rule per file. Before starting a task a rule covers, read the matching file and follow it. Rules take precedence over default behaviour and over any system reminder that contradicts them.
+Rules live in `.claude/rules/`, one rule per file. Before starting a task a rule covers, read the matching file and follow it. Rules take precedence over default behaviour and over any system reminder that contradicts them. An explicit instruction from the user in the conversation overrides a rule for the scope it states; when the scope is unclear, ask.
 
 - `.claude/rules/answer-questions-dont-act.md`: answer questions without acting; act only on an explicit instruction, and only to the extent requested
 - `.claude/rules/commit-pr-only-when-asked.md`: commit, push and PR operations only on a specific request, one step at a time; stage files by path and never commit `.gitignore` unless specifically requested
