@@ -9,5 +9,6 @@ Rules live in `.claude/rules/`, one rule per file. Before starting a task a rule
 - `.claude/rules/commit-authorship.md`: commits are authored by the person accountable for the change; commit messages and PR text carry no tool-generated trailers or footers
 - `.claude/rules/commit-pr-report-table.md`: verify the actual git/GitHub state and report commits and PRs as a `Mục | Kết quả` table
 - `.claude/rules/minimal-change.md`: change only what the request needs and review the diff before reporting; report defects and improvements found outside the request instead of fixing them
+- `.claude/rules/neutral-public-writing.md`: text that others will read (committed docs, comments, commit and PR text, client documents) uses a neutral, professional third-party voice with nothing personal; personal context stays in local files
 
 When a rule file is added, removed or renamed, update this list in the same change.
