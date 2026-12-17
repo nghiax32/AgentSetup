@@ -49,6 +49,8 @@ Some settings belong in `~/.claude/settings.json`, so that they apply to every p
 | Setting | Effect |
 |---|---|
 | `"attribution": {"commit": "", "pr": ""}` | Claude Code stops adding its default attribution to commit messages and pull request descriptions, so the agent no longer receives instructions that contradict `commit-authorship.md` |
+| `hooks.PreToolUse` → `user/hooks/guard-destructive.sh` | Blocks Bash commands that can destroy data outside the intended scope (recursive `rm` on root, home, parent, wildcard or variable targets; disk overwrites; force push without `--force-with-lease`) and asks for confirmation on other destructive commands (`git reset --hard`, `git clean`, database drops and deletes, `kubectl delete`, `find -delete`). Regex-based: it catches common accidents, not deliberate evasion |
+| `permissions.deny` | Stops the Read tool from opening SSH and GPG keys, `.env` files and the Notion MCP session file |
 
 Apply them once per machine, and again after changing `user/settings.json`:
 
@@ -56,7 +58,7 @@ Apply them once per machine, and again after changing `user/settings.json`:
 user/apply.sh
 ```
 
-The script deep-merges `user/settings.json` into `~/.claude/settings.json`, keeps every other setting, and writes a timestamped backup before changing anything. It takes effect in running sessions.
+The script deep-merges `user/settings.json` into `~/.claude/settings.json`, keeps every other setting, and writes a timestamped backup before changing anything. It also copies the hooks in `user/hooks/` to `~/.claude/hooks/`. It takes effect in running sessions.
 
 ## Optional add-ons (`optional/`)
 
